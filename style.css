@@ -1,0 +1,116 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    line-height:1.6;
+}
+
+.hero{
+    height:100vh;
+    background:url('wedding-bg.jpg') center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.overlay{
+    background:rgba(0,0,0,0.5);
+    color:white;
+    padding:40px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.hero h1{
+    font-size:60px;
+}
+
+.hero p{
+    margin:20px 0;
+}
+
+#countdown{
+    margin-top:20px;
+    font-size:25px;
+    font-weight:bold;
+}
+
+section{
+    padding:60px 10%;
+    text-align:center;
+}
+
+.couple .container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:300px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:10px;
+}
+
+.event-box{
+    background:#f8f8f8;
+    padding:30px;
+    max-width:500px;
+    margin:auto;
+    border-radius:10px;
+}
+
+.gallery-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery-container img{
+    width:100%;
+    border-radius:10px;
+}
+
+.rsvp form{
+    max-width:500px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+}
+
+.rsvp input,
+.rsvp select{
+    padding:12px;
+    margin:10px 0;
+}
+
+.rsvp button{
+    padding:12px;
+    background:#d63384;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}

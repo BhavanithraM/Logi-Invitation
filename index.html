@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pon Ashwin & Logida · Wedding</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fdf6f0 0%, #fce4d6 50%, #f8d5c9 100%);
+      font-family: 'Inter', sans-serif;
+      color: #2e2a28;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ---------- floating particles (golden & rose) ---------- */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: floatParticle linear infinite;
+      box-shadow: 0 0 15px currentColor;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0.2; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.9; }
+      100% { transform: translateY(-10vh) rotate(720deg) scale(1.3); opacity: 0; }
+    }
+
+    /* ---------- main container ---------- */
+    .invitation {
+      max-width: 920px;
+      margin: 2rem auto;
+      padding: 2.5rem 2rem;
+      background: linear-gradient(145deg, rgba(255, 248, 245, 0.92), rgba(255, 240, 235, 0.88));
+      backdrop-filter: blur(8px);
+      border-radius: 70px 70px 50px 50px;
+      box-shadow: 0 40px 80px rgba(150, 80, 60, 0.15), 0 15px 30px rgba(0,0,0,0.06);
+      position: relative;
+      z-index: 20;
+      border: 2px solid rgba(215, 165, 145, 0.25);
+      animation: fadeSlide 1.2s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(50px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ---------- decorative header ---------- */
+    .deco-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+      color: #c49a85;
+      font-size: 1.4rem;
+    }
+
+    .deco-line i {
+      font-size: 1.8rem;
+      color: #d4a08a;
+    }
+
+    .deco-line span {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #dbb8a8, #c9a08c, #dbb8a8, transparent);
+    }
+
+    /* ---------- hero image ---------- */
+    .hero-image {
+      text-align: center;
+      margin: 0.5rem 0 1rem;
+      position: relative;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 130px 130px 70px 70px;
+      box-shadow: 0 25px 50px rgba(160, 100, 80, 0.2);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 5px solid rgba(255, 248, 242, 0.8);
+      background: #f5e4db;
+      object-fit: cover;
+      width: 100%;
+      max-height: 380px;
+    }
+
+    .hero-image img:hover {
+      transform: scale(1.02) rotate(0.5deg);
+    }
+
+    /* ---------- typography ---------- */
+    .names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      text-align: center;
+      margin: 1.2rem 0 0.2rem;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #8b3f2a, #c06040, #a84d33);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      animation: gentleGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleGlow {
+      0% { filter: drop-shadow(0 0 8px rgba(200, 120, 90, 0.2)); }
+      100% { filter: drop-shadow(0 0 30px rgba(200, 120, 90, 0.35)); }
+    }
+
+    .sub-name {
+      font-size: 1.3rem;
+      text-align: center;
+      font-weight: 300;
+      letter-spacing: 5px;
+      color: #7a5a4a;
+      margin-top: -0.5rem;
+      text-transform: uppercase;
+      word-spacing: 8px;
+      -webkit-text-fill-color: #7a5a4a;
+    }
+
+    .date-badge {
+      background: linear-gradient(135deg, #f5e0d6, #ecd0c2);
+      border-radius: 100px;
+      padding: 0.5rem 2.5rem;
+      display: inline-block;
+      font-weight: 500;
+      color: #5a3729;
+      box-shadow: inset 0 2px 8px rgba(255,255,255,0.6), 0 4px 12px rgba(180, 110, 80, 0.15);
+      border: 1px solid rgba(215, 165, 145, 0.4);
+      backdrop-filter: blur(4px);
+      margin: 1rem auto 0.8rem;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+    }
+
+    .date-badge i {
+      margin: 0 8px;
+      color: #b07a65;
+    }
+
+    /* ---------- details grid ---------- */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0 2rem;
+    }
+
+    .detail-card {
+      background: linear-gradient(145deg, rgba(255, 245, 239, 0.8), rgba(245, 228, 218, 0.6));
+      backdrop-filter: blur(4px);
+      border-radius: 50px 18px 50px 18px;
+      padding: 1.8rem 1rem 1.2rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(130, 80, 60, 0.08);
+      border: 1px solid rgba(215, 175, 155, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .detail-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      background: rgba(255, 248, 242, 0.95);
+      border-color: #dbb8a8;
+      box-shadow: 0 25px 40px rgba(170, 110, 85, 0.15);
+    }
+
+    .detail-card i {
+      font-size: 3rem;
+      color: #b07a65;
+      margin-bottom: 0.3rem;
+      display: block;
+      background: linear-gradient(135deg, #c08068, #a8644a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .detail-card h4 {
+      font-weight: 600;
+      color: #4a3228;
+      letter-spacing: 0.5px;
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .detail-card p {
+      font-size: 0.95rem;
+      color: #6e5549;
+      font-weight: 300;
+    }
+
+    /* ---------- countdown ---------- */
+    .countdown-wrap {
+      background: linear-gradient(145deg, #f5e5db, #ecd5c8);
+      border-radius: 70px 25px 70px 25px;
+      padding: 1.8rem 1.2rem;
+      margin: 2.2rem 0 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem 2.8rem;
+      border: 1px solid rgba(215, 175, 155, 0.3);
+      box-shadow: inset 0 3px 15px rgba(255, 235, 225, 0.5), 0 8px 20px rgba(130, 80, 60, 0.08);
+    }
+
+    .countdown-item {
+      text-align: center;
+    }
+
+    
+
+    .countdown-item .num {
+      font-size: 3rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #6a3f2f, #8f5540);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding: 0.1rem 0.8rem;
+      border-radius: 60px;
+      display: inline-block;
+      min-width: 85px;
+      letter-spacing: 2px;
+    }
+
+    .countdown-item .label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: #7a5a4a;
+      margin-top: 0.2rem;
+      font-weight: 500;
+    }
+
+    /* ---------- venue location ---------- */
+    .venue-location {
+      text-align: center;
+      margin: 0.8rem 0 0.2rem;
+      padding: 0.6rem 1rem;
+      background: rgba(255, 248, 242, 0.6);
+      border-radius: 50px;
+      border: 1px dashed rgba(180, 140, 120, 0.3);
+      backdrop-filter: blur(4px);
+    }
+
+    .venue-location i {
+      color: #b07a65;
+      margin-right: 10px;
+      font-size: 1.1rem;
+    }
+
+    .venue-location span {
+      font-size: 0.95rem;
+      color: #5a3d30;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .venue-location .highlight {
+      font-weight: 600;
+      color: #7a4a35;
+    }
+
+    /* ---------- footer ---------- */
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      margin-top: 2.5rem;
+      color: #b19689;
+      letter-spacing: 1.5px;
+      border-top: 2px solid rgba(215, 175, 155, 0.25);
+      padding-top: 1.5rem;
+      font-weight: 300;
+    }
+
+    .footer-note i {
+      color: #d4a08a;
+      margin: 0 4px;
+    }
+
+    /* ---------- mobile responsive ---------- */
+    @media (max-width: 600px) {
+      .invitation { padding: 1.2rem; border-radius: 40px; margin: 1rem; }
+      .names { font-size: 3.2rem; }
+      .sub-name { font-size: 0.9rem; letter-spacing: 2px; }
+      .hero-image img { max-height: 220px; border-radius: 80px 80px 40px 40px; }
+      .countdown-item .num { font-size: 2.4rem; min-width: 60px; }
+      .detail-card { padding: 1.2rem 0.8rem; }
+      .date-badge { font-size: 0.9rem; padding: 0.3rem 1.5rem; }
+      .venue-location span { font-size: 0.85rem; }
+    }
+
+    @media (max-width: 400px) {
+      .names { font-size: 2.5rem; }
+      .countdown-item .num { font-size: 1.8rem; min-width: 50px; }
+      .countdown-wrap { gap: 0.8rem 1.2rem; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating particles -->
+  <div class="particles" id="particlesContainer"></div>
+
+  <div class="invitation">
+    <!-- decorative top -->
+    <div class="deco-line">
+      <i class="fas fa-heart" style="color:#d4a08a;"></i>
+      <span></span>
+      <i class="fas fa-leaf" style="color:#b9a08d;"></i>
+      <span></span>
+      <i class="fas fa-heart" style="color:#d4a08a;"></i>
+    </div>
+
+    <!-- hero image -->
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&h=400&fit=crop&crop=center&auto=format" alt="Pon Ashwin & Logida wedding" loading="lazy">
+    </div>
+
+    <!-- names -->
+    <h1 class="names">Pon Ashwin & Logida</h1>
+    <div class="sub-name">together with their families</div>
+
+    <!-- date badge -->
+    <div style="text-align: center;">
+      <span class="date-badge"><i class="fas fa-calendar-alt"></i> 30 · August · 2026 <i class="fas fa-clock"></i> 6:00 PM</span>
+    </div>
+
+    <!-- details -->
+          <div class="detail-card">
+        <i class="fas fa-champagne-glasses"></i>
+        <h4>Reception</h4>
+        <p>Sri Plus Mahal, Perundurai, Erode<br>30 August 2026<br>6:00 PM to 9:00 PM</p>
+      </div>
+      <div class="details-grid">
+      <div class="detail-card">
+        <i class="fas fa-map-pin"></i>
+        <h4>Muhurtham</h4>
+        <p>Sri Plus Mahal, Perundurai, Erode<br>31 August 2026<br>4:30 AM to 5:15 AM</p>
+      </div>
+    </div>
+
+    <!-- countdown -->
+    <div class="countdown-wrap" id="countdownWrap">
+      <div class="countdown-item"><span class="num" id="days">00</span><span class="label">days</span></div>
+      <div class="countdown-item"><span class="num" id="hours">00</span><span class="label">hours</span></div>
+      <div class="countdown-item"><span class="num" id="minutes">00</span><span class="label">minutes</span></div>
+      <div class="countdown-item"><span class="num" id="seconds">00</span><span class="label">seconds</span></div>
+    </div>
+
+    <!-- venue location added below countdown -->
+    <div class="venue-location">
+      <i class="fas fa-location-dot"></i>
+      <span><span class="highlight">📍 Sri Plus Mahal</span> · Perundurai, Erode, Tamil Nadu</span>
+    </div>
+
+    <!-- Location Link -->
+    <div class="location-link" style="text-align: center; margin: 0.8rem 0 0.2rem;">
+        <a href="https://maps.app.goo.gl/497J5Js9VavzEVK6A" 
+        target="_blank" 
+        style="display: inline-block; 
+            background: linear-gradient(135deg, #c08068, #a8644a);
+            color: white; 
+            padding: 0.7rem 2rem; 
+            border-radius: 50px; 
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(160, 100, 80, 0.3);"
+        onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 25px rgba(160,100,80,0.4)';"
+        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 15px rgba(160,100,80,0.3)';">
+        <i class="fas fa-map-marked-alt"></i> Click for Location
+        </a>
+    </div>
+
+    <!-- footer -->
+    <div class="footer-note">
+      <i class="fas fa-feather-alt"></i> with love &nbsp;·&nbsp; Ashwin & Logida <i class="fas fa-feather-alt"></i>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // ---- 1. CONFETTI PARTICLES (golden & rose) ----
+      const particlesContainer = document.getElementById('particlesContainer');
+      const particleCount = 35;
+      const colors = ['#f7d6d0', '#f5c8b8', '#f0d4c8', '#fae3d8', '#f7c8b0', '#e8c4b0', '#f5d8c0', '#f0c8b8'];
+      const goldColors = ['#e8c97a', '#dbb85a', '#f0d890', '#e0c070'];
+
+      for (let i = 0; i < particleCount; i++) {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        const size = 5 + Math.random() * 14;
+        const isGold = Math.random() > 0.6;
+        const color = isGold ? goldColors[Math.floor(Math.random() * goldColors.length)] : colors[Math.floor(Math.random() * colors.length)];
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = 14 + Math.random() * 28 + 's';
+        p.style.animationDelay = Math.random() * 25 + 's';
+        p.style.background = color;
+        p.style.color = color;
+        p.style.boxShadow = `0 0 25px ${color}`;
+        if (isGold) {
+          p.style.boxShadow = `0 0 30px ${color}, 0 0 60px ${color}40`;
+        }
+        particlesContainer.appendChild(p);
+      }
+
+      // ---- 2. COUNTDOWN (30 August 2026 18:00) ----
+      const targetDate = new Date('2026-08-30T18:00:00').getTime();
+
+      function updateCountdown() {
+        const now = Date.now();
+        let diff = targetDate - now;
+        if (diff < 0) diff = 0;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = String(days).padStart(2, '0');
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // ---- 3. subtle parallax on mouse move ----
+      const invitation = document.querySelector('.invitation');
+      document.addEventListener('mousemove', function(e) {
+        const x = (e.clientX / window.innerWidth - 0.5) * 6;
+        const y = (e.clientY / window.innerHeight - 0.5) * 6;
+        invitation.style.transform = `perspective(900px) rotateY(${x*0.25}deg) rotateX(${-y*0.25}deg)`;
+      });
+      document.addEventListener('mouseleave', function() {
+        invitation.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+      });
+
+    })();
+  </script>
+</body>
+</html>
